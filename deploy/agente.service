@@ -1,0 +1,30 @@
+# Servicio systemd para el agente.
+# Copiar a /etc/systemd/system/agente.service
+
+[Unit]
+Description=Agente de conocimiento - facturacion y RIPS
+Documentation=https://github.com/sistemaspreventiva/agente-rips
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/agente-rips
+EnvironmentFile=/opt/agente-rips/.env
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=agente
+
+# Endurecimiento basico
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/opt/agente-rips/data
+
+[Install]
+WantedBy=multi-user.target

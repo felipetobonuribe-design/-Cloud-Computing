@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agente de conocimiento · Facturación en salud</title>
+    <meta
+      name="description"
+      content="Agente de IA que responde preguntas sobre la base documental de facturación y RIPS."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230E7C66'/><path d='M9 21V11h4.2c2.4 0 3.8 1.2 3.8 3.2 0 1.5-.8 2.5-2.1 2.9L23 21h-3.3l-3.5-3.4h-1.6V21H9zm5.6-8.4h-1.4v2.9h1.4c1 0 1.6-.5 1.6-1.5s-.6-1.4-1.6-1.4z' fill='white'/></svg>"
+    />
+  </head>
+  <body>
+    <header class="barra">
+      <div class="barra__marca">
+        <span class="barra__sigla">RA</span>
+        <div>
+          <h1 class="barra__titulo">Agente de conocimiento</h1>
+          <p class="barra__bajada">Facturación, RIPS y normativa interna</p>
+        </div>
+      </div>
+      <dl class="estado" id="estado" aria-live="polite">
+        <div class="estado__par">
+          <dt>Base</dt>
+          <dd id="estado-base">cargando…</dd>
+        </div>
+        <div class="estado__par">
+          <dt>Modelo</dt>
+          <dd id="estado-modelo">cargando…</dd>
+        </div>
+      </dl>
+    </header>
+
+    <main class="tablero">
+      <section class="conversacion" aria-label="Conversación con el agente">
+        <div class="hilo" id="hilo">
+          <div class="bienvenida" id="bienvenida">
+            <p class="bienvenida__lead">
+              Preguntá en lenguaje natural sobre los documentos cargados. Cada respuesta
+              viene con la cita exacta del fragmento que la sustenta.
+            </p>
+            <p class="bienvenida__rotulo">Para empezar</p>
+            <div class="sugerencias" id="sugerencias"></div>
+          </div>
+        </div>
+
+        <form class="compositor" id="formulario" autocomplete="off">
+          <label class="visualmente-oculto" for="pregunta">Tu pregunta</label>
+          <textarea
+            id="pregunta"
+            name="pregunta"
+            rows="1"
+            placeholder="¿Qué hago si el archivo devuelve el error RVC063?"
+            maxlength="2000"
+          ></textarea>
+          <button type="submit" id="enviar">
+            <span>Preguntar</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true" width="16" height="16">
+              <path
+                d="M3 10h13M11 5l5 5-5 5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </form>
+        <p class="pie-nota">
+          El agente responde solo con lo que está en los documentos indexados. Si algo no
+          está, lo dice.
+        </p>
+      </section>
+
+      <aside class="rail" id="rail" aria-label="Trazabilidad de la respuesta">
+        <h2 class="rail__titulo">Trazabilidad</h2>
+        <p class="rail__vacio" id="rail-vacio">
+          Las fuentes de cada respuesta aparecen acá, con el documento, la ubicación exacta
+          y el texto literal consultado.
+        </p>
+        <div id="rail-contenido"></div>
+      </aside>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

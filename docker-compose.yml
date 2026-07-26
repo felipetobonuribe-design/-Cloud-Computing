@@ -1,0 +1,13 @@
+services:
+  agente:
+    build: .
+    container_name: agente-rips
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      # Montar los documentos permite actualizar la base sin reconstruir la imagen.
+      # Después de cambiar archivos: docker compose exec agente npm run ingest
+      - ./data/docs:/app/data/docs:ro
